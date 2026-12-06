@@ -42,10 +42,20 @@ jobs:
           KEYSTORE: ${{ secrets.MIKA_DEV_KEYSTORE_BASE64 }}
         run: |
           test -n "$KEYSTORE" || { echo "::error::secret MIKA_DEV_KEYSTORE_BASE64 missing"; exit 1; }
-          mkdir -p ~/.android
-          printf '%s' "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
+          env | grep -E '^ANDROID_(USER_HOME|PREFS_ROOT|SDK_HOME)=' || true
+          for dir in "$HOME/.android" ${ANDROID_USER_HOME:+"$ANDROID_USER_HOME"} ${ANDROID_PREFS_ROOT:+"$ANDROID_PREFS_ROOT/.android"}; do
+            mkdir -p "$dir"
+            printf '%s' "$KEYSTORE" | base64 -d > "$dir/debug.keystore"
+          done
+          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android | grep 'SHA-256' | tee keystore.sha256
       - name: Unit tests and test APK
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug -PdevInstall --stacktrace
+      - name: Verify APK is signed with the stable key
+        run: |
+          want=$(grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' keystore.sha256 | tr -d ':' | tr 'A-F' 'a-f')
+          got=$("$ANDROID_HOME"/build-tools/35.0.0/apksigner verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -m1 'SHA-256' | awk '{print $NF}')
+          echo "keystore=$want apk=$got"
+          test "$want" = "$got" || { echo "::error::APK not signed with MIKA_DEV_KEYSTORE_BASE64"; exit 1; }
       - name: Prepare download
         shell: bash
         env:
