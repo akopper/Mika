@@ -32,12 +32,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
-      # 跑步机每轮都重新生成 ~/.android/debug.keystore,换个签名就装不上覆盖安装;缓存住同一个密钥
-      - name: Reuse one debug signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: mika-dev-debug-keystore-v1
       - name: Unit tests and independent test APK
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug -PdevInstall --stacktrace
       - name: Prepare download

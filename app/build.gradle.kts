@@ -28,6 +28,18 @@ android {
         buildConfigField("boolean", "ADB_LOGS", "false")
     }
 
+    // 测试包的固定签名:CI 跑步机每轮重新生成调试密钥,换一把就装不上覆盖安装。
+    // 用仓库里那把一次性密钥(口令公开,只给测试包用,不能拿去发布)。
+    signingConfigs {
+        create("devTest") {
+            storeFile = rootProject.file("ci/dev-debug.p12")
+            storeType = "PKCS12"
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     // 沙箱程序只有 arm64 版本(jniLibs/arm64-v8a);APK 不限 ABI,别的设备照常安装、显示「此设备不支持沙箱」。
     // 沙箱程序要从 nativeLibraryDir 直接执行,安装时必须解到磁盘
     packaging {
@@ -75,6 +87,7 @@ android {
         if (providers.gradleProperty("devInstall").isPresent) getByName("debug") {
             applicationIdSuffix = ".dev"
             resValue("string", "app_name", "Mika Dev")
+            signingConfig = signingConfigs.getByName("devTest")
         }
         // 看流畅度用的包:和发布版一样不可调试(调试包不做预先编译,界面慢好几倍,手感不作数),
         // 用本机调试签名,能直接覆盖调试包、保留数据;可被性能工具采样。./gradlew :app:assemblePerf
@@ -87,6 +100,7 @@ android {
             if (providers.gradleProperty("devInstall").isPresent) {
                 applicationIdSuffix = ".dev"
                 resValue("string", "app_name", "Mika Dev")
+                signingConfig = signingConfigs.getByName("devTest")
             }
         }
         // 本地日志检查包：并排安装，允许 adb run-as，首次启动即记录详细 Trace。
