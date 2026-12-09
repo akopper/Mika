@@ -1093,6 +1093,20 @@ class ConversationStoreTest {
         assertEquals(ConversationSettings(), store.settings("c1"))
     }
 
+    // 自动朗读开关和模型选择存在同一个旁文件里;重开还在,没选过时仍跟随全局(null)
+    @Test fun autoReadIsStoredPerConversation() {
+        val dir = tmp.newFolder()
+        val store = ConversationStore(dir)
+        assertNull(store.settings("c1").autoRead)
+        assertTrue(store.setSettings("c1", ConversationSettings(ModelChoice.Model("cfg-x"), "high", true)))
+        val reopened = ConversationStore(dir).settings("c1")
+        assertEquals(true, reopened.autoRead)
+        assertEquals(ModelChoice.Model("cfg-x"), reopened.main)
+        assertEquals("high", reopened.effort)
+        assertTrue(store.setSettings("c1", ConversationSettings(autoRead = false)))
+        assertEquals(false, ConversationStore(dir).settings("c1").autoRead)
+    }
+
     // 前台对话的选择还没写进旁文件(通话里派活不经对话页发送):先认那一份,「跟随设置」也压过旧的旁文件
     @Test fun deskChildPrefersTheParentsUnsavedChoice() {
         val store = ConversationStore(tmp.newFolder())

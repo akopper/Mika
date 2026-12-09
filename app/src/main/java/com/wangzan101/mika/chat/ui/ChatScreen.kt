@@ -172,6 +172,9 @@ fun ChatScreen(
     }
     val recommendedTasks by recommendedTasksFlow.collectAsState()
     val ui by vm.ui.collectAsState()
+    val canSpeak by vm.canSpeak.collectAsState()
+    val speakingKey by vm.speakingKey.collectAsState()
+    val conversationAutoRead by vm.conversationAutoRead.collectAsState()
     val projects by vm.projects.collectAsState()
     val currentProject = remember(projects, ui.projectId) { ui.projectId?.let { pid -> projects.firstOrNull { it.id == pid } } }
     var deviceBrowserConversation by remember { mutableStateOf<String?>(null) }
@@ -525,6 +528,9 @@ fun ChatScreen(
                                 onTasks = { showTasks = true },
                                 onCallSettings = openCallSettings,
                                 onExport = { showExport = true }.takeIf { ui.conversationId != null && ui.exchanges.isNotEmpty() },
+                                autoReadOn = conversationAutoRead == true,
+                                autoReadAvailable = canSpeak,
+                                onAutoRead = { vm.setAutoReadForConversation(!(conversationAutoRead == true)) },
                                 bare = true,
                             )
                         }
@@ -794,6 +800,13 @@ fun ChatScreen(
                     }
                 },
                 onDismiss = { closeMenu() },
+                onReadAloud = if (canSpeak && m.from == QuoteMessage.From.Mika && m.text.isNotBlank()) {
+                    {
+                        val stop = speakingKey == m.key
+                        closeMenu { if (stop) vm.stopSpeaking() else vm.speak(m.text, m.key) }
+                    }
+                } else null,
+                speaking = speakingKey == m.key,
                 onBranch = branchTurn?.let { turn -> {
                     closeMenu {
                         scope.launch {

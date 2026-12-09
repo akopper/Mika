@@ -226,6 +226,10 @@
     <string name="zoom_in">Zoom in</string>
     <string name="chat_message_actions">Message options</string>
     <string name="chat_copy">Copy</string>
+    <string name="chat_read_aloud">Read aloud</string>
+    <string name="chat_read_aloud_stop">Stop reading</string>
+    <string name="chat_auto_read">Read answers aloud in this chat</string>
+    <string name="chat_auto_read_voice_off">Turn on “Let Mika speak” first</string>
     <string name="chat_quote">Quote</string>
     <string name="chat_select_text">Select text</string>
     <string name="chat_copied">Copied</string>

@@ -735,7 +735,11 @@ class ConversationStore(
                 else -> null
             }
         }
-        ConversationSettings(main, str(o, "effort")?.takeIf(String::isNotEmpty))
+        ConversationSettings(
+            main,
+            str(o, "effort")?.takeIf(String::isNotEmpty),
+            str(o, "autoRead")?.toBooleanStrictOrNull(),
+        )
     }.getOrDefault(ConversationSettings())
 
     /**
@@ -762,6 +766,7 @@ class ConversationStore(
                         })
                     }
                     settings.effort?.let { put("effort", it) }
+                    settings.autoRead?.let { put("autoRead", it) }
                 }
                 AtomicFiles.write(f, json.toString(), durable = false)
                 true

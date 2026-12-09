@@ -18,6 +18,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -51,6 +52,10 @@ internal fun ChatMoreMenu(
     onTasks: () -> Unit,
     onCallSettings: () -> Unit,
     onExport: (() -> Unit)? = null,
+    /** 这个对话的自动朗读开关;没接声音模型时不可开。 */
+    autoReadOn: Boolean = false,
+    autoReadAvailable: Boolean = true,
+    onAutoRead: (() -> Unit)? = null,
     /** 放在顶栏共用的玻璃块里:只画图标,不自带底。 */
     bare: Boolean = false,
 ) {
@@ -74,6 +79,22 @@ internal fun ChatMoreMenu(
             MenuRow(R.string.voicecall_records, MikaIcons.Clock, "chat-menu-records") { open = false; onRecords() }
             MenuRow(R.string.chat_menu_tasks, MikaIcons.ListChecks, "chat-menu-tasks") { open = false; onTasks() }
             MenuRow(R.string.voicecall_settings, MikaIcons.Handset, "chat-menu-call-settings") { open = false; onCallSettings() }
+            onAutoRead?.let { toggle ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(stringResource(R.string.chat_auto_read))
+                            if (!autoReadAvailable) {
+                                Text(stringResource(R.string.chat_auto_read_voice_off), style = MikaType.Hint, color = c.ink3)
+                            }
+                        }
+                    },
+                    trailingIcon = { Switch(checked = autoReadOn, onCheckedChange = null, enabled = autoReadAvailable) },
+                    onClick = { if (autoReadAvailable) toggle() },
+                    enabled = autoReadAvailable,
+                    modifier = Modifier.testTag("chat-menu-auto-read"),
+                )
+            }
             onExport?.let { export -> MenuRow(R.string.export_conversation, MikaIcons.Share, "chat-menu-export") { open = false; export() } }
         }
     }

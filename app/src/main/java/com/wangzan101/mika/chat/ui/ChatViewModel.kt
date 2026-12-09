@@ -225,7 +225,9 @@ class ChatViewModel(
     /** 有没有可用的声音模型;没有时不显示朗读入口。 */
     val canSpeak: StateFlow<Boolean> get() = voiceReady
 
-    fun speak(text: String) {
+    /** 朗读一段文字；[key] 是消息菜单里的那条回答，用来在这条菜单上显示「停止」。 */
+    fun speak(text: String, key: String? = null) {
+        _speakingKey.value = key
         scope.launch {
             try {
                 speakText(text)
@@ -233,11 +235,16 @@ class ChatViewModel(
                 throw e
             } catch (e: Exception) {
                 voiceFailed(tr(R.string.task_error, e.message ?: e.javaClass.simpleName))
+            } finally {
+                if (key != null) _speakingKey.compareAndSet(key, null)
             }
         }
     }
 
-    fun stopSpeaking() = stopVoice()
+    fun stopSpeaking() {
+        _speakingKey.value = null
+        stopVoice()
+    }
 
     /** 播放这一轮生成的一段音频;没有对话编号时不做。 */
     fun playAudio(path: String) {
@@ -257,13 +264,43 @@ class ChatViewModel(
         return videoPosterLoader(id, path)
     }
 
+    private val _conversationAutoRead = MutableStateFlow<Boolean?>(null)
+    /** 这个对话自己的自动朗读开关；null 表示跟随全局设置。 */
+    val conversationAutoRead: StateFlow<Boolean?> = _conversationAutoRead.asStateFlow()
+    private val _speakingKey = MutableStateFlow<String?>(null)
+    /** 正在朗读的那条回答；不是从消息菜单读的(自动朗读)为 null。 */
+    val speakingKey: StateFlow<String?> = _speakingKey.asStateFlow()
+
     val ui: StateFlow<ChatUi> = _ui.asStateFlow()
     val jump: StateFlow<ChatJump?> = _jump.asStateFlow()
 
     /** 未物化对话的选择由进程级 [ConversationStore] 保存；首句被收下时才写入旁文件。 */
     private val materializedMainChoices = mutableSetOf<String>()
 
+    /** 读回这个对话的自动朗读开关；未落盘的草稿设置也算。 */
+    internal fun refreshConversationAutoRead() {
+        val id = _ui.value.conversationId
+        _conversationAutoRead.value = when {
+            store.hasPendingMainChoice(id) -> store.pendingSettings(id)?.autoRead
+            id != null && (id in materializedMainChoices || store.exists(id)) ->
+                runCatching { store.settings(id).autoRead }.getOrNull()
+            else -> null
+        }
+    }
+
+    /** 这一刻该不该自动朗读：对话自己的开关优先，没有就跟随全局；都要求声音模型可用。 */
+    internal fun autoReadNow(): Boolean {
+        val choice = _conversationAutoRead.value ?: return autoRead.value
+        return choice && voiceReady.value
+    }
+
+    /** ⋯ 菜单里给这个对话开关自动朗读；新对话在写下第一条设置时一起落盘。 */
+    fun setAutoReadForConversation(on: Boolean) {
+        updateSettings { it.copy(autoRead = on) }
+    }
+
     internal fun refreshMainModel() {
+        refreshConversationAutoRead()
         val catalog = mainModels
         if (catalog == null) {
             _ui.update { it.copy(mainModel = MainModelUi()) }

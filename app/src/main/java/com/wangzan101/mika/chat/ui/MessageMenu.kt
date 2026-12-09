@@ -142,6 +142,9 @@ internal fun MessageMenu(
     onBranchRetry: (() -> Unit)? = null,
     onSaveTask: (() -> Unit)? = null,
     onSaveChecklist: (() -> Unit)? = null,
+    /** 长按一条答完的 Mika 回答时朗读它;正在读这条时再点就是停止。 */
+    onReadAloud: (() -> Unit)? = null,
+    speaking: Boolean = false,
 ) {
     LongPressMenu(
         target.bounds, progress, pane = stringResource(R.string.chat_message_actions), tag = "message-menu",
@@ -149,6 +152,14 @@ internal fun MessageMenu(
             add(MenuEntry(stringResource(R.string.chat_copy), MikaIcons.Copy, "message-menu-copy", onClick = onCopy))
             add(MenuEntry(stringResource(R.string.chat_quote), MikaIcons.Quote, "message-menu-quote", onClick = onQuote))
             add(MenuEntry(stringResource(R.string.chat_select_text), MikaIcons.SelectText, "message-menu-select", onClick = onSelect))
+            onReadAloud?.let {
+                add(MenuEntry(
+                    stringResource(if (speaking) R.string.chat_read_aloud_stop else R.string.chat_read_aloud),
+                    MikaIcons.Sound,
+                    "message-menu-read-aloud",
+                    onClick = it,
+                ))
+            }
             onSaveChecklist?.let { add(MenuEntry(stringResource(R.string.checklist_save_reply), MikaIcons.ListChecks, "message-menu-checklist", onClick = it)) }
             onSaveTask?.let { add(MenuEntry(stringResource(R.string.saved_task_save), MikaIcons.Star, "message-menu-save-task", onClick = it)) }
             onBranch?.let { add(MenuEntry(stringResource(R.string.chat_branch), MikaIcons.Route, "message-menu-branch", onClick = it)) }
