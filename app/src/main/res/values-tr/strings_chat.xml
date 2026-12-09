@@ -226,6 +226,10 @@
     <string name="zoom_in">Yakınlaştır</string>
     <string name="chat_message_actions">Mesaj seçenekleri</string>
     <string name="chat_copy">Kopyala</string>
+    <string name="chat_read_aloud">Sesli oku</string>
+    <string name="chat_read_aloud_stop">Okumayı durdur</string>
+    <string name="chat_auto_read">Bu sohbette yanıtları sesli oku</string>
+    <string name="chat_auto_read_voice_off">Önce "Mika\'nın konuşmasına izin ver" seçeneğini aç</string>
     <string name="chat_quote">Alıntıla</string>
     <string name="chat_select_text">Metni seç</string>
     <string name="chat_copied">Kopyalandı</string>

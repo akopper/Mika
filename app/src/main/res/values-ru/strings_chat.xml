@@ -252,6 +252,10 @@
     <string name="zoom_in">Увеличить</string>
     <string name="chat_message_actions">Действия с сообщением</string>
     <string name="chat_copy">Копировать</string>
+    <string name="chat_read_aloud">Читать вслух</string>
+    <string name="chat_read_aloud_stop">Остановить чтение</string>
+    <string name="chat_auto_read">Читать ответы вслух в этом чате</string>
+    <string name="chat_auto_read_voice_off">Сначала включите «Разрешить Mika говорить»</string>
     <string name="chat_quote">Цитировать</string>
     <string name="chat_select_text">Выделить текст</string>
     <string name="chat_copied">Скопировано</string>

@@ -278,6 +278,10 @@
     <string name="zoom_in">تكبير</string>
     <string name="chat_message_actions">خيارات الرسالة</string>
     <string name="chat_copy">نسخ</string>
+    <string name="chat_read_aloud">القراءة بصوت عالٍ</string>
+    <string name="chat_read_aloud_stop">إيقاف القراءة</string>
+    <string name="chat_auto_read">قراءة الردود بصوت عالٍ في هذه المحادثة</string>
+    <string name="chat_auto_read_voice_off">شغّل «السماح لـ Mika بالكلام» أولًا</string>
     <string name="chat_quote">اقتباس</string>
     <string name="chat_select_text">تحديد النص</string>
     <string name="chat_copied">تم النسخ</string>

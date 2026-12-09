@@ -213,6 +213,10 @@
     <string name="zoom_in">Perbesar</string>
     <string name="chat_message_actions">Opsi pesan</string>
     <string name="chat_copy">Salin</string>
+    <string name="chat_read_aloud">Bacakan</string>
+    <string name="chat_read_aloud_stop">Hentikan pembacaan</string>
+    <string name="chat_auto_read">Bacakan jawaban di obrolan ini</string>
+    <string name="chat_auto_read_voice_off">Aktifkan dulu "Izinkan Mika bicara"</string>
     <string name="chat_quote">Kutip</string>
     <string name="chat_select_text">Pilih teks</string>
     <string name="chat_copied">Disalin</string>

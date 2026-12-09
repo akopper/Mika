@@ -213,6 +213,10 @@
     <string name="zoom_in">放大看</string>
     <string name="chat_message_actions">消息操作</string>
     <string name="chat_copy">复制</string>
+    <string name="chat_read_aloud">朗读</string>
+    <string name="chat_read_aloud_stop">停止朗读</string>
+    <string name="chat_auto_read">这个对话自动朗读回答</string>
+    <string name="chat_auto_read_voice_off">先打开「允许 Mika 说话」</string>
     <string name="chat_quote">引用</string>
     <string name="chat_select_text">选择文字</string>
     <string name="chat_copied">已复制</string>

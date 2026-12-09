@@ -213,6 +213,10 @@
     <string name="zoom_in">확대</string>
     <string name="chat_message_actions">메시지 옵션</string>
     <string name="chat_copy">복사</string>
+    <string name="chat_read_aloud">읽어 주기</string>
+    <string name="chat_read_aloud_stop">읽기 중지</string>
+    <string name="chat_auto_read">이 대화의 답변 자동 읽기</string>
+    <string name="chat_auto_read_voice_off">먼저 "Mika가 말하도록 허용"을 켜세요</string>
     <string name="chat_quote">인용</string>
     <string name="chat_select_text">텍스트 선택</string>
     <string name="chat_copied">복사했어요</string>

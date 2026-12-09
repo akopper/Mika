@@ -194,6 +194,10 @@
     <string name="zoom_in">بزرگ‌نمایی</string>
     <string name="chat_message_actions">گزینه‌های پیام</string>
     <string name="chat_copy">کپی</string>
+    <string name="chat_read_aloud">خواندن با صدای بلند</string>
+    <string name="chat_read_aloud_stop">توقف خواندن</string>
+    <string name="chat_auto_read">خواندن پاسخ‌ها با صدای بلند در این گفتگو</string>
+    <string name="chat_auto_read_voice_off">ابتدا «اجازه دادن به Mika برای حرف زدن» را روشن کنید</string>
     <string name="chat_quote">نقل‌قول</string>
     <string name="chat_select_text">انتخاب متن</string>
     <string name="chat_copied">کپی شد</string>

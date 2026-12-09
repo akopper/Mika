@@ -213,6 +213,10 @@
     <string name="zoom_in">Phóng to</string>
     <string name="chat_message_actions">Tùy chọn tin nhắn</string>
     <string name="chat_copy">Sao chép</string>
+    <string name="chat_read_aloud">Đọc to</string>
+    <string name="chat_read_aloud_stop">Dừng đọc</string>
+    <string name="chat_auto_read">Đọc to câu trả lời trong cuộc trò chuyện này</string>
+    <string name="chat_auto_read_voice_off">Bật "Cho phép Mika nói" trước</string>
     <string name="chat_quote">Trích dẫn</string>
     <string name="chat_select_text">Chọn văn bản</string>
     <string name="chat_copied">Đã sao chép</string>
